@@ -1,0 +1,4 @@
+拾光漫游 · 深大校园墙
+丽湖底图、8 张风物封面和校园资料沿用课程团队 Moment Sync（拾光同频）的第三周校园风物开发资料包。素材由 Jeremy-Jhy 在 aa5d5c7 提交，取自 ed63115。丽湖底图转为 WebP，保留原有题头。地点、花期和路线均为游览示意。
+粤海底图和图集为本项目借助 ImageGen 绘制。校园墙另沿用 Moment Sync 同版的 8 张粤海风物插画。标题以“示例｜”开头的动态为虚构情境，配图为校园插画。
+字体 Ma Shan Zheng 由 The MaShanZheng Project Authors 制作。图标来自 Lucide。许可随站点提供，见 Font-License.txt 和 Lucide-License.txt。
