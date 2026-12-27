@@ -1,0 +1,8 @@
+Running 4 tests using 1 worker
+
+  ✓  1 tests/e2e/first-visit.spec.ts:3:1 › 单站得到第一枚章，离开确认和连续提交，刷新后可找到首次记录 (7.4s)
+  ✓  2 tests/e2e/layout.spec.ts:10:5 › 响应式 390 › 中途刷新，可点击返回和打卡，面板可展开 (11.1s)
+  ✓  3 tests/e2e/postcard.spec.ts:3:1 › 流程 B · 自备图和插画可切换，坏图和超长寄语有提示，只有本地读写 (12.5s)
+  ✓  4 tests/e2e/walk.spec.ts:3:1 › 流程 A · 空白出发，三站完成回顾，归档与重复下载 (19.6s)
+
+  4 passed (52.2s)

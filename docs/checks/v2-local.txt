@@ -1,0 +1,133 @@
+npm warn deprecated eslint@9.39.2: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated lucide-vue-next@0.544.0: Package deprecated. Please use @lucide/vue instead.
+
+added 238 packages in 4s
+
+> campus-wander@2.0.0 verify
+> npm run lint && npm run format:check && npm run typecheck && npm run test:unit && npm run build && npm run test:release && npm run test:e2e
+
+
+> campus-wander@2.0.0 lint
+> eslint . --max-warnings 0
+
+
+> campus-wander@2.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> campus-wander@2.0.0 typecheck
+> vue-tsc --noEmit
+
+
+> campus-wander@2.0.0 test:unit
+> vitest run tests/unit
+
+
+ RUN  v4.0.16 <clean-copy>
+
+ ✓ tests/unit/domain.spec.ts (2 tests) 3ms
+ ✓ tests/unit/postcard.spec.ts (2 tests) 3ms
+ ✓ tests/unit/visits.spec.ts (5 tests) 18ms
+ ✓ tests/unit/community.spec.ts (4 tests) 415ms
+
+ Test Files  4 passed (4)
+      Tests  13 passed (13)
+   Start at  14:45:40
+   Duration  841ms (transform 429ms, setup 0ms, import 742ms, tests 439ms, environment 1ms)
+
+
+> campus-wander@2.0.0 build
+> vite build && node scripts/build-worker.mjs
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 1769 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                              0.63 kB │ gzip:  0.40 kB
+dist/assets/MediaArt-DKxv695y.css                                            0.04 kB │ gzip:  0.06 kB
+dist/assets/CardView-CgUeE6C8.css                                            0.23 kB │ gzip:  0.16 kB
+dist/assets/TripDetailView-CYfrhav_.css                                      0.58 kB │ gzip:  0.31 kB
+dist/assets/CardEditorView-Dq8n66v6.css                                      0.59 kB │ gzip:  0.31 kB
+dist/assets/VisitEntry-koVKQg6T.css                                          0.85 kB │ gzip:  0.41 kB
+dist/assets/VisitView-WlQh4n3y.css                                           1.40 kB │ gzip:  0.60 kB
+dist/assets/JournalView-CO4te8u2.css                                         2.61 kB │ gzip:  0.92 kB
+dist/assets/CampusMap-DpbRbPo-.css                                           4.48 kB │ gzip:  1.56 kB
+dist/assets/RouteView-Cb03EnZn.css                                           5.33 kB │ gzip:  1.59 kB
+dist/assets/MapView-DI3xiQZH.css                                             5.95 kB │ gzip:  1.83 kB
+dist/assets/index-bFM5rhzH.css                                              26.50 kB │ gzip:  7.73 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                            0.09 kB │ gzip:  0.10 kB
+dist/assets/chevron-right-DAs4FQV7.js                                        0.13 kB │ gzip:  0.14 kB
+dist/assets/chevron-left-Bc0kCyQA.js                                         0.13 kB │ gzip:  0.14 kB
+dist/assets/x-CNByRj-h.js                                                    0.15 kB │ gzip:  0.15 kB
+dist/assets/arrow-right-CXqnOcbX.js                                          0.16 kB │ gzip:  0.16 kB
+dist/assets/pen-line-DNo6R20Z.js                                             0.27 kB │ gzip:  0.22 kB
+dist/assets/trash-2-BZAyuxKQ.js                                              0.33 kB │ gzip:  0.21 kB
+dist/assets/image-plus-CWupoc8b.js                                           0.36 kB │ gzip:  0.25 kB
+dist/assets/heart-C00YjWn3.js                                                0.37 kB │ gzip:  0.27 kB
+dist/assets/DraftImage.vue_vue_type_script_setup_true_lang-CMRdNLSt.js       0.38 kB │ gzip:  0.31 kB
+dist/assets/RouteHeading.vue_vue_type_script_setup_true_lang-DyHIQEsb.js     0.44 kB │ gzip:  0.33 kB
+dist/assets/EmptyState.vue_vue_type_script_setup_true_lang-Id1SoboI.js       0.52 kB │ gzip:  0.39 kB
+dist/assets/MediaArt-Bxf3JRXt.js                                             0.56 kB │ gzip:  0.40 kB
+dist/assets/SpotArt.vue_vue_type_script_setup_true_lang-B39c3cKI.js          0.60 kB │ gzip:  0.43 kB
+dist/assets/ui-BS5cDmuR.js                                                   0.82 kB │ gzip:  0.57 kB
+dist/assets/drafts-DleTRIpJ.js                                               0.91 kB │ gzip:  0.58 kB
+dist/assets/map-DasZ6k9_.js                                                  0.94 kB │ gzip:  0.53 kB
+dist/assets/PostMark.vue_vue_type_script_setup_true_lang-nWfVu6C-.js         1.08 kB │ gzip:  0.65 kB
+dist/assets/VisitEntry-CK6mV18x.js                                           1.21 kB │ gzip:  0.73 kB
+dist/assets/images-DSfBijuM.js                                               1.36 kB │ gzip:  0.85 kB
+dist/assets/CardView-Vp1rtHkG.js                                             2.07 kB │ gzip:  1.31 kB
+dist/assets/TripDetailView-0pS1EAse.js                                       2.17 kB │ gzip:  1.19 kB
+dist/assets/CommunityGrid.vue_vue_type_script_setup_true_lang-C0gJaBB9.js    2.65 kB │ gzip:  1.45 kB
+dist/assets/community-18LfVxca.js                                            3.16 kB │ gzip:  1.89 kB
+dist/assets/ExploreView-Dkbcn2FC.js                                          4.53 kB │ gzip:  2.36 kB
+dist/assets/JournalView-B5tnS6MF.js                                          4.56 kB │ gzip:  2.39 kB
+dist/assets/VisitView-B6hhTj9M.js                                            4.68 kB │ gzip:  2.65 kB
+dist/assets/MyView-DosljNET.js                                               5.49 kB │ gzip:  2.75 kB
+dist/assets/CampusMap-DxI41e0H.js                                            6.40 kB │ gzip:  3.10 kB
+dist/assets/CardEditorView-BcryOxKb.js                                       7.42 kB │ gzip:  4.09 kB
+dist/assets/MapView-DeXI7dxQ.js                                              8.20 kB │ gzip:  3.64 kB
+dist/assets/RouteView-mfuvJNn1.js                                            9.57 kB │ gzip:  4.42 kB
+dist/assets/PostDetailView-CdqAkfXI.js                                       9.76 kB │ gzip:  4.17 kB
+dist/assets/PostEditorView-C2yvabAr.js                                      12.58 kB │ gzip:  5.38 kB
+dist/assets/index-D5fbfWZ5.js                                              123.41 kB │ gzip: 48.74 kB
+✓ built in 1.48s
+
+> campus-wander@2.0.0 test:release
+> node scripts/check-release.mjs
+
+55 assets identical. Empty database. Anonymous viewer. No demo accounts or archive paths.
+Worker SHA-256 b376ba8ad152db85e79ec76a860629665b147bbf6d0d38f803272e02fcd9d38a
+
+> campus-wander@2.0.0 test:e2e
+> playwright test
+
+
+Running 22 tests using 3 workers
+
+  ✓   3 tests/e2e/community.spec.ts:29:1 › 线上游客 · 探索、预览、本机存取和删除草稿均不上传 (3.5s)
+  ✓   1 tests/e2e/first-visit.spec.ts:3:1 › 单站得到第一枚章，离开确认和连续提交，刷新后可找到首次记录 (4.9s)
+  ✓   2 tests/e2e/layout.spec.ts:10:5 › 响应式 390 › 中途刷新，可点击返回和打卡，面板可展开 (6.2s)
+  ✓   5 tests/e2e/map.spec.ts:3:1 › 预览和联动，缩放时 SVG 端点保持对齐 (1.5s)
+  ✓   7 tests/e2e/map.spec.ts:30:3 › 选择全部地点 390 (2.4s)
+  ✓   4 tests/e2e/community.spec.ts:60:3 › 隔离的本机账号和数据库 › 无地点文字帖 · 登录回跳、双用户读写、搜索、评论、收藏与举报 (6.4s)
+  ✓   8 tests/e2e/map.spec.ts:30:3 › 选择全部地点 1440 (2.4s)
+  ✓   6 tests/e2e/layout.spec.ts:10:5 › 响应式 768 › 中途刷新，可点击返回和打卡，面板可展开 (7.3s)
+  ✓  10 tests/e2e/map.spec.ts:53:1 › 添加、重复定位、删除与重排，键盘和拖动一致 (2.2s)
+  ✓   9 tests/e2e/community.spec.ts:142:3 › 隔离的本机账号和数据库 › 九图 · 无文字、损坏及超限、离线上传重试、首图、键盘和横划 (6.7s)
+  ✓  11 tests/e2e/layout.spec.ts:10:5 › 响应式 1440 › 中途刷新，可点击返回和打卡，面板可展开 (6.1s)
+  ✓  12 tests/e2e/postcard.spec.ts:3:1 › 流程 B · 自备图和插画可切换，坏图和超长寄语有提示，只有本地读写 (8.4s)
+  ✓  14 tests/e2e/layout.spec.ts:43:1 › 手柄接受触摸拖动，正文滑动不改序，减少动效后可打卡 (2.7s)
+  ✓  13 tests/e2e/community.spec.ts:194:3 › 隔离的本机账号和数据库 › 足迹转帖 · 本机照片、位置双向关联、清除地点与删帖不改 1/3 (7.4s)
+  ✓  16 tests/e2e/shell.spec.ts:3:1 › 主导航、刷新与无效深链接 (1.7s)
+  ✓  17 tests/e2e/community.spec.ts:237:1 › 线上游客 · 390、768、1440 的浏览、自由撰写与个人页不溢出 (1.9s)
+  ✓  18 tests/e2e/shell.spec.ts:18:1 › 一次启动只取一次目录，失败可重试，图片丢失保留地点入口 (2.1s)
+  ✓  15 tests/e2e/postcard.spec.ts:68:1 › 竖图与横图按长边压缩，最大路线可制卡 (5.7s)
+  ✓  19 tests/e2e/community.spec.ts:255:1 › 本机 · 地点加载失败可写，返回保留筛选和滚动位置，草稿对另一账号不可见 (3.7s)
+  ✓  20 tests/e2e/walk.spec.ts:3:1 › 流程 A · 空白出发，三站完成回顾，归档与重复下载 (9.3s)
+  ✓  21 tests/e2e/walk.spec.ts:21:1 › TEST-004 · 重访、重复提交、模拟存储不足、保留图文重试与末站归档 (9.2s)
+  ✓  22 tests/e2e/walk.spec.ts:73:1 › 进行中独立记录不推进，提前结束保留已到访记录 (2.1s)
+
+  22 passed (58.2s)

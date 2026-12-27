@@ -1,0 +1,101 @@
+> campus-wander@1.0.0 verify
+> npm run lint && npm run format:check && npm run typecheck && npm run test:unit && npm run build && npm run test:e2e
+
+
+> campus-wander@1.0.0 lint
+> eslint . --max-warnings 0
+
+
+> campus-wander@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> campus-wander@1.0.0 typecheck
+> vue-tsc --noEmit
+
+
+> campus-wander@1.0.0 test:unit
+> vitest run tests/unit
+
+
+ RUN  v4.0.16 /private/tmp/campus-wander-qa.E92hVKOk
+
+ ✓ tests/unit/domain.spec.ts (2 tests) 3ms
+ ✓ tests/unit/postcard.spec.ts (2 tests) 3ms
+ ✓ tests/unit/visits.spec.ts (5 tests) 16ms
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  14:00:45
+   Duration  229ms (transform 200ms, setup 0ms, import 278ms, tests 22ms, environment 1ms)
+
+
+> campus-wander@1.0.0 build
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 1748 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                             0.63 kB │ gzip:  0.40 kB
+dist/assets/MediaArt-DKxv695y.css                                           0.04 kB │ gzip:  0.06 kB
+dist/assets/CardView-CgUeE6C8.css                                           0.23 kB │ gzip:  0.16 kB
+dist/assets/TripDetailView-CYfrhav_.css                                     0.58 kB │ gzip:  0.31 kB
+dist/assets/CardEditorView-Dq8n66v6.css                                     0.59 kB │ gzip:  0.31 kB
+dist/assets/VisitEntry-CmORkl9a.css                                         0.83 kB │ gzip:  0.40 kB
+dist/assets/VisitView-WlQh4n3y.css                                          1.40 kB │ gzip:  0.60 kB
+dist/assets/JournalView-CO4te8u2.css                                        2.61 kB │ gzip:  0.92 kB
+dist/assets/CampusMap-DpbRbPo-.css                                          4.48 kB │ gzip:  1.56 kB
+dist/assets/RouteView-Cb03EnZn.css                                          5.33 kB │ gzip:  1.59 kB
+dist/assets/MapView-DbA8saDn.css                                            5.78 kB │ gzip:  1.79 kB
+dist/assets/index-CDlzEtaX.css                                             11.88 kB │ gzip:  4.08 kB
+dist/assets/chevron-left-Dk-o9F8z.js                                        0.13 kB │ gzip:  0.14 kB
+dist/assets/RouteHeading.vue_vue_type_script_setup_true_lang-B0lnR-4M.js    0.44 kB │ gzip:  0.33 kB
+dist/assets/EmptyState.vue_vue_type_script_setup_true_lang-A9Am46Sk.js      0.51 kB │ gzip:  0.39 kB
+dist/assets/MediaArt-BDyEPyMD.js                                            0.53 kB │ gzip:  0.38 kB
+dist/assets/SpotArt.vue_vue_type_script_setup_true_lang-DlboL04h.js         0.60 kB │ gzip:  0.43 kB
+dist/assets/_plugin-vue_export-helper-6QzPZ_yd.js                           0.90 kB │ gzip:  0.62 kB
+dist/assets/map-DasZ6k9_.js                                                 0.94 kB │ gzip:  0.53 kB
+dist/assets/PostMark.vue_vue_type_script_setup_true_lang-DNIeQCSh.js        1.07 kB │ gzip:  0.65 kB
+dist/assets/VisitEntry-Do5M4psD.js                                          1.07 kB │ gzip:  0.68 kB
+dist/assets/images-DSfBijuM.js                                              1.36 kB │ gzip:  0.85 kB
+dist/assets/CardView-D1g2ZJiS.js                                            2.04 kB │ gzip:  1.30 kB
+dist/assets/TripDetailView-DH2kMy9d.js                                      2.14 kB │ gzip:  1.18 kB
+dist/assets/JournalView-BLRQtmVm.js                                         4.56 kB │ gzip:  2.39 kB
+dist/assets/VisitView-B7U4pqjP.js                                           4.91 kB │ gzip:  2.76 kB
+dist/assets/CampusMap-D-htyFJi.js                                           6.46 kB │ gzip:  3.12 kB
+dist/assets/CardEditorView-CSIaWfa7.js                                      7.39 kB │ gzip:  4.09 kB
+dist/assets/MapView-BkbychqS.js                                             8.07 kB │ gzip:  3.69 kB
+dist/assets/RouteView-Crcp2E0P.js                                           9.50 kB │ gzip:  4.39 kB
+dist/assets/index-DVHhVzYW.js                                             119.66 kB │ gzip: 47.52 kB
+✓ built in 1.57s
+
+> campus-wander@1.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:31964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 3 workers
+
+  ✓   3 tests/e2e/map.spec.ts:3:1 › 预览和联动，缩放时 SVG 端点保持对齐 (5.3s)
+  ✓   2 tests/e2e/first-visit.spec.ts:3:1 › 单站得到第一枚章，离开确认和连续提交，刷新后可找到首次记录 (6.6s)
+  ✓   4 tests/e2e/map.spec.ts:30:3 › 选择全部地点 390 (2.8s)
+  ✓   6 tests/e2e/map.spec.ts:30:3 › 选择全部地点 1440 (3.0s)
+  ✓   1 tests/e2e/layout.spec.ts:10:5 › 响应式 390 › 中途刷新，可点击返回和打卡，面板可展开 (12.8s)
+  ✓   7 tests/e2e/map.spec.ts:53:1 › 添加、重复定位、删除与重排，键盘和拖动一致 (2.5s)
+  ✓   9 tests/e2e/shell.spec.ts:3:1 › 主导航、刷新与无效深链接 (1.1s)
+  ✓   5 tests/e2e/postcard.spec.ts:3:1 › 流程 B · 自备图和插画可切换，坏图和超长寄语有提示，只有本地读写 (9.1s)
+  ✓  10 tests/e2e/shell.spec.ts:18:1 › 一次启动只取一次目录，失败可重试，图片丢失保留地点入口 (1.8s)
+  ✓   8 tests/e2e/layout.spec.ts:10:5 › 响应式 768 › 中途刷新，可点击返回和打卡，面板可展开 (6.2s)
+  ✓  11 tests/e2e/postcard.spec.ts:68:1 › 竖图与横图按长边压缩，最大路线可制卡 (5.0s)
+  ✓  13 tests/e2e/layout.spec.ts:10:5 › 响应式 1440 › 中途刷新，可点击返回和打卡，面板可展开 (3.6s)
+  ✓  14 tests/e2e/layout.spec.ts:43:1 › 手柄接受触摸拖动，正文滑动不改序，减少动效后可打卡 (1.6s)
+  ✓  12 tests/e2e/walk.spec.ts:3:1 › 流程 A · 空白出发，三站完成回顾，归档与重复下载 (13.6s)
+  ✓  15 tests/e2e/walk.spec.ts:21:1 › TEST-004 · 重访、重复提交、模拟存储不足、保留图文重试与末站归档 (12.7s)
+  ✓  16 tests/e2e/walk.spec.ts:73:1 › 进行中独立记录不推进，提前结束保留已到访记录 (2.5s)
+
+  16 passed (48.8s)

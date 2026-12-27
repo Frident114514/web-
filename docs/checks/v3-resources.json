@@ -1,0 +1,208 @@
+{
+  "origin": "https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site",
+  "assets": {
+    "/": {
+      "status": 200,
+      "same": false,
+      "onlyCloudflareScript": true
+    },
+    "/assets/index-B4qGeKpo.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/index-L0cHrVy0.css": {
+      "status": 200,
+      "same": true
+    },
+    "/brush.woff": {
+      "status": 200,
+      "same": true
+    },
+    "/grain.svg": {
+      "status": 200,
+      "same": true
+    },
+    "/api/spots.json": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/clock-3-DTCG7qOw.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/SpotArt-dhmi9NX-.css": {
+      "status": 200,
+      "same": true
+    },
+    "/mark.svg": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/community-BGW8SWfy.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/_plugin-vue_export-helper-DlAUqK2U.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/CommunityGrid.vue_vue_type_script_setup_true_lang-D_UGipCL.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/x-DZjYP5EO.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/pen-line-DZv8I2iQ.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/arrow-up-right-BFg4Tlf1.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/SpotArt-9dMhg_9v.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/ExploreView-t8bA034R.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/PostLabels.vue_vue_type_script_setup_true_lang-B7GV4ido.js": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/01.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/places.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/arrow-right-CihKxiZt.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/MapView-NrLOgDE1.css": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/CampusMap-Z1JOX-IA.css": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/RouteHeading.vue_vue_type_script_setup_true_lang-kXgjmbLl.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/map-Ca-FtB_t.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/CampusMap-B80TFod9.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/PostMark.vue_vue_type_script_setup_true_lang-CxguKwoV.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/ui-DSyM0Paw.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/MapView-Cl7EGUvU.js": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/campus.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/03.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/05.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/02.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/07.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/04.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/06.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/campus-lihu.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/scenery/lihu/08.webp": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/images-DSfBijuM.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/image-plus-0uXw-ELX.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/DraftImage.vue_vue_type_script_setup_true_lang-DgVKkIWG.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/drafts-Cbz_14Kn.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/PostEditorView-QZdEn5ok.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/chevron-left-CupGcqH2.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/mail-Du1hVob3.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/trash-2-BGaA4SLF.js": {
+      "status": 200,
+      "same": true
+    },
+    "/assets/MyView-BGwUEF3u.js": {
+      "status": 200,
+      "same": true
+    }
+  },
+  "api": {
+    "/api/community/posts": 200,
+    "/api/community/me": 200
+  },
+  "auth": {
+    "returnTo": "/#/me",
+    "target": "_top",
+    "status": 302,
+    "nextHost": "auth.openai.com"
+  },
+  "problems": [],
+  "applicationWrites": 0,
+  "lihu": 8,
+  "filter": "SZU-LH-04"
+}

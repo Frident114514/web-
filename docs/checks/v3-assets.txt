@@ -1,0 +1,12 @@
+Moment Sync ed63115 · 8 direct matches in uploads/scenery
+Fields checked: code, campus, name, locationHint, photoTip, bloomMonths, stampLabel. Map projection difference < 0.001.
+SHA-256
+SZU-LH-01 丽湖蓝花楹 2f88d63607bab06603cdb362d67e0452dca30f68b90135aa67b74b9352d2d94b
+SZU-LH-02 洗星湾睡莲 3dade9cab6f96fb2e93e3b4476aff3ec9e28536b543a939dd1b674ecde90a231
+SZU-LH-03 黄金风铃木 5cb37ebaf54fb352e26ab3411860786b807f6b3bf6d97b9739fb3d948739917b
+SZU-LH-04 启明楼夕照 c149826bd488cd83b1eda1d80a267d93d5388ce9a2f33febaa8a9b6d204c578c
+SZU-LH-05 四方楼连廊 b5193a0f3ab2667f164cf9bb668fbda44756253ae2fb03ba967f9ffa7d11468d
+SZU-LH-06 惟品门初见 30715593fb98c8b3f9ce5adc9de7da345392c6df4ef3dcedff591ddc2f76e681
+SZU-LH-07 生态体育园步道 307b02fab316323d55b2dcd30583aa528a4dc9d39211ed40c5766cefffb0f68c
+SZU-LH-08 厚德广场暮色 1510733f66d351d2418e289e325311ffc36c0cbd87c042e174b8f2d211943dc0
+Unchanged since v2.0.0: campus.webp, places.webp, 0000_community.sql

@@ -1,0 +1,12 @@
+https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/
+
+Running 6 tests using 1 worker
+
+  ✓  1 tests/e2e/community.spec.ts:29:1 › 线上游客 · 探索、预览、本机存取和删除草稿均不上传 (11.4s)
+  ✓  2 tests/e2e/community.spec.ts:237:1 › 线上游客 · 390、768、1440 的浏览、自由撰写与个人页不溢出 (11.6s)
+  ✓  3 tests/e2e/first-visit.spec.ts:3:1 › 单站得到第一枚章，离开确认和连续提交，刷新后可找到首次记录 (8.0s)
+  ✓  4 tests/e2e/layout.spec.ts:10:5 › 响应式 390 › 中途刷新，可点击返回和打卡，面板可展开 (9.9s)
+  ✓  5 tests/e2e/postcard.spec.ts:3:1 › 流程 B · 自备图和插画可切换，坏图和超长寄语有提示，只有本地读写 (12.1s)
+  ✓  6 tests/e2e/walk.spec.ts:3:1 › 流程 A · 空白出发，三站完成回顾，归档与重复下载 (15.8s)
+
+  6 passed (1.2m)

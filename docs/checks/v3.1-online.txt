@@ -1,0 +1,38 @@
+拾光漫游 V3.1 · 2026-12-24 · 线上复核
+https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/
+Sites version 4 · public · succeeded
+Hosted source 198e2eff36bef105b83a4fa4e80644ff88693487
+Local app source 5c8cb9f · additional restart test 90acd3c
+Worker SHA-256 8402bf3785fcade61ef3d95ab11d681afc8995d57089fe633cadb8bbe88bc2b6
+Original domain, D1 DB and R2 BUCKET retained. Only dist/server/index.js changed in the hosting checkout.
+No schema migration. Fixed examples initially loaded by the Worker. No scripted visitor publishes, reactions or sign-ins on the public service.
+
+Original URL, anonymous browser · exit 0
+https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/ 200
+Viewport { width: 1440, cards: 12, photos: 6, broken: false }
+Viewport { width: 390, cards: 12, photos: 6, broken: false }
+Viewport { width: 768, cards: 12, photos: 6, broken: false }
+Verified samples only { scenes: 12, count: 24, pictures: 13, locations: 22, images: 15 } Errors 0 Visitor API writes 0
+
+逐一对照粤海和丽湖六板块的固定示例 ID、标题、状态、首图与署名。24 条标注示例，13 条带图，11 条纯文字，22 条关联地点，15 张不同插画。每个校区的求助、失物、搭子都各有一条进行中和一条已办结。仅统计本次示例，不导出任何真实用户内容。
+桌面与手机宽度截图来自线上。手机宽度使用 Chrome 浏览器模拟。真实双账号写入和实体手机未验证。
+
+WALK_URL='https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/' npx --no-install playwright test --config=playwright.public.config.ts --reporter=list
+exit 0
+Running 11 tests using 1 worker
+
+(node:58534) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/campuses.spec.ts:47:1 › 线上游客 · 丽湖八处与粤海十二处互切，缩放和路线对齐 (8.7s)
+  ✓   2 tests/e2e/campuses.spec.ts:83:1 › 线上游客 · 草稿换校区先确认，取消后恢复，邮戳分册 20、12、8 (4.9s)
+  ✓   3 tests/e2e/campuses.spec.ts:214:1 › 线上游客 · 粤海一站插画制卡独立归档 (10.2s)
+  ✓   4 tests/e2e/community.spec.ts:5:1 › 线上游客 · 探索、预览、本机存取和删除草稿均不上传 (6.3s)
+  ✓   5 tests/e2e/community.spec.ts:213:1 › 线上游客 · 390、768、1440 的浏览、自由撰写与个人页不溢出 (8.5s)
+  ✓   6 tests/e2e/examples.spec.ts:9:1 › 线上游客 · 双校区六板块的示例帖、配图和地点可以打开 (9.4s)
+  ✓   7 tests/e2e/first-visit.spec.ts:3:1 › 单站得到第一枚章，离开确认和连续提交，刷新后可找到首次记录 (13.5s)
+  ✓   8 tests/e2e/layout.spec.ts:10:5 › 响应式 390 › 中途刷新，可点击返回和打卡，面板可展开 (13.3s)
+  ✓   9 tests/e2e/postcard.spec.ts:3:1 › 流程 B · 自备图和插画可切换，坏图和超长寄语有提示，只有本地读写 (16.4s)
+  ✓  10 tests/e2e/walk.spec.ts:3:1 › 流程 A · 空白出发，三站完成回顾，归档与重复下载 (20.6s)
+  ✓  11 tests/e2e/wall.spec.ts:4:1 › 线上游客 · 首页和校区筛选、可选地点、草稿恢复 (7.2s)
+
+  11 passed (2.0m)

@@ -1,0 +1,108 @@
+{
+  "url": "https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/map",
+  "status": 200,
+  "title": "拾光漫游 · 粤海校区",
+  "chrome": "159.0.8154.113",
+  "assets": [
+    {
+      "path": "/brush.woff",
+      "length": 51528,
+      "match": true
+    },
+    {
+      "path": "/assets/index-CDlzEtaX.css",
+      "length": 11876,
+      "match": true
+    },
+    {
+      "path": "/assets/index-DVHhVzYW.js",
+      "length": 119664,
+      "match": true
+    },
+    {
+      "path": "/grain.svg",
+      "length": 386,
+      "match": true
+    },
+    {
+      "path": "/api/spots.json",
+      "length": 4990,
+      "match": true
+    },
+    {
+      "path": "/assets/MapView-BkbychqS.js",
+      "length": 8070,
+      "match": true
+    },
+    {
+      "path": "/assets/_plugin-vue_export-helper-6QzPZ_yd.js",
+      "length": 895,
+      "match": true
+    },
+    {
+      "path": "/assets/CampusMap-D-htyFJi.js",
+      "length": 6459,
+      "match": true
+    },
+    {
+      "path": "/assets/CampusMap-DpbRbPo-.css",
+      "length": 4476,
+      "match": true
+    },
+    {
+      "path": "/assets/chevron-left-Dk-o9F8z.js",
+      "length": 127,
+      "match": true
+    },
+    {
+      "path": "/assets/PostMark.vue_vue_type_script_setup_true_lang-DNIeQCSh.js",
+      "length": 1069,
+      "match": true
+    },
+    {
+      "path": "/mark.svg",
+      "length": 306,
+      "match": true
+    },
+    {
+      "path": "/assets/MapView-DbA8saDn.css",
+      "length": 5784,
+      "match": true
+    },
+    {
+      "path": "/assets/map-DasZ6k9_.js",
+      "length": 941,
+      "match": true
+    },
+    {
+      "path": "/assets/RouteHeading.vue_vue_type_script_setup_true_lang-B0lnR-4M.js",
+      "length": 439,
+      "match": true
+    },
+    {
+      "path": "/assets/SpotArt.vue_vue_type_script_setup_true_lang-DlboL04h.js",
+      "length": 600,
+      "match": true
+    },
+    {
+      "path": "/mark.svg",
+      "length": 306,
+      "match": true
+    },
+    {
+      "path": "/scenery/campus.webp",
+      "length": 564746,
+      "match": true
+    },
+    {
+      "path": "/scenery/places.webp",
+      "length": 717518,
+      "match": true
+    },
+    {
+      "path": "/mark.svg",
+      "length": 306,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+拾光漫游 · 深大校园生活社区
+https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/
+2026-12-24 · Sites v3 · published · public
+发布版本 appgver_136d8545ecec81919bcd8d9e7e83a47d
+发布部署 appgdep_6b2cd372f968819188648c366e952ab7
+发布源提交 9fcd465dd3d1f167d591e1e35fbe92dd8025af56
+应用源提交 21deb3e873a8b0081d7aeaf4e20316e206e52d6f
+生产 Worker SHA-256 870ab81397733a9ecf70ff24dad26e88e7b965eced13bd4e9359823bac694964
+
+本次沿用原网址、托管身份、D1 和 R2。与 V2 比较，只改编译后的 Worker 与迁移日志，追加 0001、0002、0003，0000 字节未变。核对平台打包文件的程序、四份 SQL 和迁移日志与干净构建完全相同。托管清单沿用原项目。测试数据仅在隔离本机环境生成。
+
+独立的 Chrome 游客检查
+  首页 200，根地址转入 #/explore。
+  47 项访问资源中，46 项与生产构建逐字节一致。首页多出 Cloudflare 访问验证脚本，排除此段后与构建一致。
+  粤海 12 处、丽湖 8 处。所有八张丽湖封面加载，点击启明楼进入地点动态，发布页带入 LIHU 与 SZU-LH-04。
+  /api/community/posts 与 /api/community/me 均返回 200。
+  登录地址携带 /#/me 返回路径，以顶层方式打开。302 到 auth.openai.com 后停止，没有代替用户登录。
+  该检查未发生社区写请求，浏览器页面异常 0。
+  复核时公开列表为空，截图未带入任何用户帖子。
+
+验收范围
+  首次常规超时参数下，首张丽湖封面用例等待 5 秒后未解码，其他九例均通过。
+  线上配置将断言等待上限改到 20 秒，保留所有业务断言。下列脚本只运行未登录会话。手账、草稿、下载和制卡均在独立的临时浏览器中完成。
+  本机模拟验证双人读写。真实账号授权回跳、线上两账号互发、真机与高并发未验证。
+
+WALK_URL='https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/' npx --no-install playwright test --config=playwright.public.config.ts --reporter=list
+
+Running 10 tests using 1 worker
+
+(node:53016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/campuses.spec.ts:47:1 › 线上游客 · 丽湖八处与粤海十二处互切，缩放和路线对齐 (25.2s)
+  ✓   2 tests/e2e/campuses.spec.ts:83:1 › 线上游客 · 草稿换校区先确认，取消后恢复，邮戳分册 20、12、8 (20.7s)
+  ✓   3 tests/e2e/campuses.spec.ts:214:1 › 线上游客 · 粤海一站插画制卡独立归档 (13.3s)
+  ✓   4 tests/e2e/community.spec.ts:5:1 › 线上游客 · 探索、预览、本机存取和删除草稿均不上传 (10.8s)
+  ✓   5 tests/e2e/community.spec.ts:213:1 › 线上游客 · 390、768、1440 的浏览、自由撰写与个人页不溢出 (10.2s)
+  ✓   6 tests/e2e/first-visit.spec.ts:3:1 › 单站得到第一枚章，离开确认和连续提交，刷新后可找到首次记录 (5.4s)
+  ✓   7 tests/e2e/layout.spec.ts:10:5 › 响应式 390 › 中途刷新，可点击返回和打卡，面板可展开 (8.0s)
+  ✓   8 tests/e2e/postcard.spec.ts:3:1 › 流程 B · 自备图和插画可切换，坏图和超长寄语有提示，只有本地读写 (16.2s)
+  ✓   9 tests/e2e/walk.spec.ts:3:1 › 流程 A · 空白出发，三站完成回顾，归档与重复下载 (30.4s)
+  ✓  10 tests/e2e/wall.spec.ts:4:1 › 线上游客 · 首页和校区筛选、可选地点、草稿恢复 (4.9s)
+
+  10 passed (6.1m)

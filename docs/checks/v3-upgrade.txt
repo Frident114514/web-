@@ -1,0 +1,10 @@
+node scripts/check-upgrade.mjs <V2-Worker>
+Miniflare · D1 and R2 · isolated fixtures
+Site V2 source 315454bf7ea80dcebadd8503e19f87657414c32f
+V2 b376ba8ad152db85e79ec76a860629665b147bbf6d0d38f803272e02fcd9d38a
+V3 870ab81397733a9ecf70ff24dad26e88e7b965eced13bd4e9359823bac694964
+V2 0000 synthetic post, comment, saved list, media OK
+V3 0001..0003 data intact, inbox and LIHU closure OK
+V2 application rollback on expanded schema with old post edit OK
+V3 again, no repeated DDL, old media and comments intact, V3 status retained OK
+Clean and working builds identical
