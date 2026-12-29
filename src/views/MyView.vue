@@ -60,7 +60,12 @@ async function signOut() {
   if (signingOut.value) return
   signingOut.value = true
   try {
+    const platform = feed.viewer.signedIn && !feed.viewer.username
     await logoutAccount()
+    if (platform) {
+      window.location.assign('/signout-with-chatgpt?return_to=' + encodeURIComponent('/#/me'))
+      return
+    }
     await feed.identify()
     feed.invalidate()
     store.notice('已退出登录')
@@ -109,7 +114,7 @@ init()
               v-model="name"
               aria-label="公开昵称"
               maxlength="16"
-              placeholder="公开昵称，最多 16 字"
+              placeholder="先设置公开昵称，最多 16 字"
             /><button class="small-btn" :disabled="busy">保存昵称</button>
           </form>
           <div v-else>
@@ -127,7 +132,10 @@ init()
           ><LogIn />登录 / 注册</RouterLink
         >
         <div v-else class="account-actions">
-          <RouterLink class="link" :to="{ name: 'auth', query: { mode: 'recovery' } }"
+          <RouterLink
+            v-if="feed.viewer.username"
+            class="link"
+            :to="{ name: 'auth', query: { mode: 'recovery' } }"
             >更新恢复码</RouterLink
           >
           <button class="link" :disabled="signingOut" @click="signOut">退出登录</button>

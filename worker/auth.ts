@@ -108,8 +108,16 @@ function newRecoveryCode() {
   return hex(crypto.getRandomValues(new Uint8Array(24)))
 }
 
+// Sites verifies the platform identity. A provider choice alone grants no access.
+// Never fall through to another user after logout, expiry, or a password reset.
+function hostedUser(request: Request) {
+  const id = request.headers.get('oai-authenticated-user-id') || ''
+  return id.startsWith('acct:') || id.startsWith('sample:') ? '' : id
+}
+
 export async function ownerOf(request: Request, env: Env) {
   const token = readCookie(request, COOKIE)
+  if (token === 'platform') return hostedUser(request)
   if (!/^[a-f0-9]{64}$/.test(token)) return ''
   const row = await env.DB.prepare('SELECT owner,expires FROM sessions WHERE token_hash=?')
     .bind(await digest(token))
@@ -146,6 +154,12 @@ export async function authRoute(request: Request, env: Env, path: string, method
   const input = await bodyOf(request)
   const username = text(input.username)
   const key = username.toLowerCase()
+
+  if (path === 'auth/platform') {
+    check(hostedUser(request), '未完成 ChatGPT 登录，请重新选择登录方式。', 401)
+    check(!(await ownerOf(request, env)).startsWith('acct:'), '请先退出当前站内账号。', 409)
+    return withCookie(result({ ok: true }), cookieHeader(url, 'platform', SESSION_DAYS * 86400))
+  }
 
   if (path === 'auth/register') {
     await budget(env, 'auth:register:source:' + source, 40)

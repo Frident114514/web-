@@ -1,8 +1,10 @@
-# 现场演示 · 拾光漫游 V3.1
+# 现场演示 · 拾光漫游 V3.2
 
-[校园墙](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/) · [丽湖地图](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/map?campus=LIHU) · [项目文档](deliverables/项目文档_拾光漫游.docx) · [验收记录](quality.md)
+[校园墙](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/) · [丽湖地图](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/map?campus=LIHU) · [项目文档](https://github.com/Frident114514/web-/blob/main/docs/deliverables/项目文档_拾光漫游.docx) · [本次验收](review-v3.2.md)
 
-建议用两个独立的浏览器资料打开同一个本机预览地址。按 [README](../README.md) 启动服务，两边在「我的」分别注册或登录站内账号，再设置昵称。预览重启后社区数据会清空，开发服务器保留本机数据。演示材料选校园插画和虚构的寻物情境。公开网址和本机预览均有 24 条标注「示例」的帖子。示例的进行中状态可用来讲解筛选，现场办结和重开请另用自己的演示帖。仅需预览线上效果时可直接打开[丽湖摄影示例](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/post/c4e23cc8-be26-4579-83e1-0f2ee5a00001)。
+**线上账号演示** 在未登录 ChatGPT 的浏览器打开[注册页](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/auth?mode=register)，创建新的拾光账号。设置独立密码，保存恢复码，点「已保存，继续」。设置公开昵称后退出，在另一浏览器用同一用户名和密码登录，刷新后应保留昵称。投屏时避免展示密码和恢复码。公开站的发帖与评论对其他人可见，演示用帖请标明用途并在结束后删除。
+
+**本机备用** 建议用两个独立的浏览器资料打开同一个本机预览地址。按 [README](../README.md) 启动服务，两边在「我的」分别注册或登录站内账号，再设置昵称。预览重启后社区数据会清空，开发服务器保留本机数据。演示材料选校园插画和虚构的寻物情境。公开网址和本机预览均有 24 条标注「示例」的帖子。示例的进行中状态可用来讲解筛选，现场办结和重开请另用自己的演示帖。仅需预览线上效果时可直接打开[丽湖摄影示例](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/post/c4e23cc8-be26-4579-83e1-0f2ee5a00001)。
 
 ## 流程 A · 在丽湖找回水杯
 
@@ -26,4 +28,4 @@
 - 演示筛选为空时的「清除筛选」。发布页更换校区时，先取消清除地点，再确认一次。打开已有草稿，验证板块和图片顺序。
 - 在本机预览中给动态附图，预览后暂时断网。恢复后再次提交，核对列表只有一条。脚本见 [社区回归](../tests/e2e/community.spec.ts)。
 - 从粤海 1 / 3 的旧行程切丽湖，独立保存足迹，回「我的路线」确认原进度未变。对照 [升级测试](../tests/e2e/campuses.spec.ts) 与 [迁移演练](checks/v3-upgrade.txt)。
-- 答辩时展示 [自动化检查](checks/v3-local.txt)、[线上复核](checks/v3-online.txt)、[源码差异](checks/v3-code.patch) 和两人各自真实的提交与审查记录。
+- 答辩时展示 [自动化检查](checks/v3.2-local.txt)、[线上复核](checks/v3.2-online.txt)、[源码差异](checks/v3.2-code.patch) 和两人各自真实的提交与审查记录。

@@ -23,6 +23,7 @@ async function send(actor, path, method = 'GET', body, status = 200) {
     method,
     headers: {
       'oai-authenticated-user-id': actor,
+      cookie: 'sg_session=platform',
       'x-campus-action': 'community',
       'content-type': 'application/json',
     },

@@ -1,0 +1,35 @@
+拾光漫游 V3.2 · 线上复核
+原站 https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/
+Sites 第 5 版 · public · succeeded · 2026-12-29T03:52:53.119761+00:00
+托管提交 4da65b9fa466a4a059494d2894844c40f4cf34d1
+Sites 版本 appgprj_6b2caedce4348191b2e651fde6ee0a59~appgver_2665da55afb08191aad24c820730256d
+部署 appgdep_6b332e8d3abc8191ae4f97106ada071f
+构建 SHA-256 a87b95e2a8a3c7b44f37f0f03df589377ca8bae2eec9f93d57e1e1cc8e811eea
+
+独立注册链接
+Direct public registration link, empty browser profile, no ChatGPT login OK.
+
+两个独立浏览器会话，桌面注册后换手机宽度登录
+/api/community/auth/register 200 application/json
+No platform login, new user registration & recovery download OK
+/api/community/auth/logout 200 application/json
+/api/community/auth/login 200 application/json
+/api/community/auth/logout 200 application/json
+Nickname, reload, logout, fresh browser password login, refresh, final logout OK. No SSO requests or public posts.
+
+游客回归 · playwright.public.config.ts
+Running 11 tests using 1 worker
+
+  ✓   1 tests/e2e/campuses.spec.ts:47:1 › 线上游客 · 丽湖八处与粤海十二处互切，缩放和路线对齐 (9.6s)
+  ✓   2 tests/e2e/campuses.spec.ts:83:1 › 线上游客 · 草稿换校区先确认，取消后恢复，邮戳分册 20、12、8 (7.5s)
+  ✓   3 tests/e2e/campuses.spec.ts:214:1 › 线上游客 · 粤海一站插画制卡独立归档 (10.8s)
+  ✓   4 tests/e2e/community.spec.ts:5:1 › 线上游客 · 探索、预览、本机存取和删除草稿均不上传 (7.6s)
+  ✓   5 tests/e2e/community.spec.ts:214:1 › 线上游客 · 390、768、1440 的浏览、自由撰写与个人页不溢出 (7.1s)
+  ✓   6 tests/e2e/examples.spec.ts:9:1 › 线上游客 · 双校区六板块的示例帖、配图和地点可以打开 (5.9s)
+  ✓   7 tests/e2e/first-visit.spec.ts:3:1 › 单站得到第一枚章，离开确认和连续提交，刷新后可找到首次记录 (8.8s)
+  ✓   8 tests/e2e/layout.spec.ts:10:5 › 响应式 390 › 中途刷新，可点击返回和打卡，面板可展开 (11.7s)
+  ✓   9 tests/e2e/postcard.spec.ts:3:1 › 流程 B · 自备图和插画可切换，坏图和超长寄语有提示，只有本地读写 (14.4s)
+  ✓  10 tests/e2e/walk.spec.ts:3:1 › 流程 A · 空白出发，三站完成回顾，归档与重复下载 (16.8s)
+  ✓  11 tests/e2e/wall.spec.ts:4:1 › 线上游客 · 首页和校区筛选、可选地点、草稿恢复 (6.3s)
+
+  11 passed (1.8m)

@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { KeyRound, LogIn, UserPlus } from 'lucide-vue-next'
 import { useCommunity } from '../stores/community'
-import { loginAccount, registerAccount, replaceRecoveryCode, resetPassword } from '../services/community'
+import {
+  selectPlatform,
+  loginAccount,
+  registerAccount,
+  replaceRecoveryCode,
+  resetPassword,
+} from '../services/community'
 import { explain } from '../services/api'
 const route = useRoute(),
   router = useRouter(),
@@ -31,6 +37,28 @@ const redirect = computed(() => {
   const value = typeof route.query.redirect === 'string' ? route.query.redirect : ''
   return /^\/(?![/\\])/.test(value) && router.resolve(value).name !== 'auth' ? value : '/me'
 })
+const hosted =
+  location.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+const platformUrl = computed(
+  () =>
+    '/signin-with-chatgpt?return_to=' +
+    encodeURIComponent(
+      '/#' +
+        router.resolve({ name: 'auth', query: { mode: 'platform', redirect: redirect.value } }).fullPath,
+    ),
+)
+onMounted(async () => {
+  if (!hosted || route.query.mode !== 'platform') return
+  busy.value = true
+  try {
+    await selectPlatform()
+    await finish()
+  } catch (e) {
+    error.value = explain(e)
+  } finally {
+    busy.value = false
+  }
+})
 function switchMode(next: Mode) {
   mode.value = next
   error.value = ''
@@ -43,7 +71,8 @@ function switchMode(next: Mode) {
   router.replace({ query: { ...route.query, mode: next } })
 }
 async function finish() {
-  await feed.identify()
+  const viewer = await feed.identify()
+  if (!viewer.signedIn) throw new Error('登录状态未保存，请允许本站使用 Cookie 后再试。')
   feed.invalidate()
   await router.replace(redirect.value)
 }
@@ -143,6 +172,7 @@ async function proceed() {
   busy.value = true
   error.value = ''
   try {
+    notice.value = ''
     await finish()
   } catch (e) {
     error.value = explain(e)
@@ -150,12 +180,29 @@ async function proceed() {
     busy.value = false
   }
 }
+function downloadCode() {
+  const span = document.createElement('a')
+  const payload = new Blob(
+    ['拾光漫游 · 账号恢复码\n' + recoveryCode.value + '\n请单独保管，不要发送给他人。'],
+    { type: 'text/plain;charset=utf-8' },
+  )
+  span.href = URL.createObjectURL(payload)
+  span.download = '拾光漫游-恢复码.txt'
+  span.click()
+  setTimeout(() => URL.revokeObjectURL(span.href), 1000)
+}
 </script>
 
 <template>
   <section class="community auth-page">
     <header class="community-head">
-      <h1 class="brush">账号<span class="ink-seal">登录</span></h1>
+      <h1 class="brush">
+        账号<span class="ink-seal">{{
+          recoveryCode
+            ? '保存'
+            : { login: '登录', register: '注册', forgot: '找回', recovery: '更新' }[mode]
+        }}</span>
+      </h1>
       <RouterLink class="link" to="/explore">先逛逛校园墙</RouterLink>
     </header>
     <div class="paper auth-card">
@@ -170,6 +217,7 @@ async function proceed() {
         /></label>
         <p v-if="error" class="error" role="alert">{{ error }}</p>
         <div class="auth-links">
+          <button class="link" @click="downloadCode">下载恢复码</button>
           <button class="secondary" @click="copyCode">{{ copied ? '已复制' : '复制恢复码' }}</button>
           <button class="primary" :disabled="busy" @click="proceed">
             {{ mode === 'forgot' ? '已保存，去登录' : '已保存，继续' }}
@@ -177,8 +225,8 @@ async function proceed() {
         </div>
       </div>
       <form v-else-if="mode === 'login'" @submit.prevent="login">
-        <h2>用账号密码登录</h2>
-        <p class="muted">登录后可发布、评论、收藏和接收提醒。</p>
+        <h2>用拾光账号登录</h2>
+        <p class="muted">第一次来？点「注册」创建账号，无需 ChatGPT 账号。</p>
         <label
           >用户名<input
             v-model="username"
@@ -205,13 +253,14 @@ async function proceed() {
             <KeyRound />忘记密码
           </button>
         </div>
+        <a v-if="hosted && !busy" :href="platformUrl" class="legacy link" target="_top"
+          >用 ChatGPT 登录，查看原账号的帖子</a
+        >
       </form>
 
       <form v-else-if="mode === 'register'" @submit.prevent="register">
         <h2>注册新账号</h2>
-        <p class="muted">
-          用户名 3–20 位，可用字母、数字、下划线和中文。密码 8–64 位，需同时包含字母和数字。
-        </p>
+        <p class="muted">用户名 3–20 位，支持中英文、数字或下划线。密码 8–64 位，需含字母和数字。</p>
         <label
           >用户名<input
             v-model="username"
@@ -236,7 +285,10 @@ async function proceed() {
             placeholder="再输入一次密码"
         /></label>
         <p v-if="error" class="error" role="alert">{{ error }}</p>
-        <button class="primary" type="submit" :disabled="busy"><UserPlus />注册</button>
+        <p class="muted account-tip">请用独立密码。本站用 Cookie 保持登录，请妥善保存恢复码。</p>
+        <button class="primary" type="submit" :disabled="busy">
+          <UserPlus />{{ busy ? '注册中…' : '注册' }}
+        </button>
         <button type="button" class="link" :disabled="busy" @click="switchMode('login')">
           返回登录
         </button>
@@ -292,6 +344,37 @@ async function proceed() {
 </template>
 
 <style scoped>
+.legacy {
+  justify-self: center;
+  font-size: 0.9rem;
+}
+.account-tip {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.auth-card {
+  min-width: 0;
+}
+.auth-card form,
+.auth-card label,
+.auth-recovery,
+.auth-card input {
+  min-width: 0;
+}
+.auth-card .auth-links {
+  justify-content: space-between;
+}
+@media (max-width: 520px) {
+  .auth-page .community-head {
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .auth-card .auth-links {
+    gap: 10px;
+  }
+}
+
 .auth-page {
   max-width: 720px;
   margin: 0 auto;

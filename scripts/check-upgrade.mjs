@@ -26,6 +26,7 @@ async function request(path, method = 'GET', data, owner = 'demo-a') {
       'x-campus-action': 'community',
       'content-type': data === image ? 'image/jpeg' : 'application/json',
       'oai-authenticated-user-id': owner,
+      cookie: 'sg_session=platform',
     },
     body: data === image ? image : JSON.stringify(data),
   })
@@ -72,7 +73,7 @@ try {
   const newItem = { ...item, id: randomUUID(), spot: 'SZU-LH-04', category: 'LOST', photos: [] }
   await request('posts', 'POST', newItem)
   await request('posts/' + newItem.id + '/state', 'PUT', { state: 'CLOSED', revision: 1 })
-  log('V3 0001..0003 data intact, inbox and LIHU closure OK')
+  log('V3 0001..0005 data intact, inbox and LIHU closure OK')
   await mf.setOptions(options(previous))
   await check()
   await request(path, 'PUT', { ...item, title: '回退演练', revision: 1 })

@@ -6,7 +6,7 @@ import { migrate } from '../../scripts/migrations.mjs'
 import { old, seed } from '../fixtures/v2/community'
 import { getDraft, listDrafts, saveDraft } from '../../src/storage/drafts'
 import { emptyDraft, type Post } from '../../src/domain/community'
-it('0000 升级至 0003，旧查询兼容，原行、媒体顺序、版本和互动不变', async () => {
+it('0000 升级至 0005，旧查询兼容，原行、媒体顺序、版本和互动不变', async () => {
   const mf = await createLocal(false, 1)
   try {
     const db = await mf.getD1Database('DB')
@@ -42,6 +42,15 @@ it('0000 升级至 0003，旧查询兼容，原行、媒体顺序、版本和互
       revision: 7,
     })
     expect((await page(''))[1]).toMatchObject({ id: old.plain, campus: '', location: '旧食堂' })
+    const previous = await mf.dispatchFetch(
+      'https://campus.example/api/community/posts?tab=saved&campus=YUEHAI',
+      {
+        headers: { 'oai-authenticated-user-id': 'b', cookie: 'sg_session=platform' },
+      },
+    )
+    expect(await previous.json()).toMatchObject({
+      items: [{ id: old.id, liked: true, saved: true, mine: false }],
+    })
     expect(await page('?campus=LIHU')).toEqual([])
     expect((await get('/' + old.hidden)).status).toBe(404)
     // Rehearse reverting app reads and writes without a destructive schema downgrade.

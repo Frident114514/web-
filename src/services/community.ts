@@ -44,6 +44,7 @@ export const registerAccount = (username: string, password: string) =>
   api<AuthResult & RecoveryResult>('auth/register', 'POST', { username, password })
 export const loginAccount = (username: string, password: string) =>
   api<AuthResult>('auth/login', 'POST', { username, password })
+export const selectPlatform = () => api('auth/platform', 'POST', {})
 export const logoutAccount = () => api('auth/logout', 'POST', {})
 export const replaceRecoveryCode = (password: string) =>
   api<RecoveryResult>('auth/recovery', 'POST', { password })

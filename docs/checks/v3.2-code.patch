@@ -1,0 +1,464 @@
+diff --git a/package-lock.json b/package-lock.json
+index 4a33412..f368b68 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "campus-wander",
+-  "version": "3.1.0",
++  "version": "3.2.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "campus-wander",
+-      "version": "3.1.0",
++      "version": "3.2.0",
+       "dependencies": {
+         "@fontsource/ma-shan-zheng": "^5.2.0",
+         "idb": "^8.0.2",
+diff --git a/package.json b/package.json
+index d0b6ca5..7389fc6 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "campus-wander",
+-  "version": "3.1.0",
++  "version": "3.2.0",
+   "type": "module",
+   "private": true,
+   "scripts": {
+diff --git a/scripts/check-examples.mjs b/scripts/check-examples.mjs
+index 7b566b8..9f8a44b 100644
+--- a/scripts/check-examples.mjs
++++ b/scripts/check-examples.mjs
+@@ -23,6 +23,7 @@ async function send(actor, path, method = 'GET', body, status = 200) {
+     method,
+     headers: {
+       'oai-authenticated-user-id': actor,
++      cookie: 'sg_session=platform',
+       'x-campus-action': 'community',
+       'content-type': 'application/json',
+     },
+diff --git a/scripts/check-upgrade.mjs b/scripts/check-upgrade.mjs
+index df78959..7e1213f 100644
+--- a/scripts/check-upgrade.mjs
++++ b/scripts/check-upgrade.mjs
+@@ -26,6 +26,7 @@ async function request(path, method = 'GET', data, owner = 'demo-a') {
+       'x-campus-action': 'community',
+       'content-type': data === image ? 'image/jpeg' : 'application/json',
+       'oai-authenticated-user-id': owner,
++      cookie: 'sg_session=platform',
+     },
+     body: data === image ? image : JSON.stringify(data),
+   })
+@@ -72,7 +73,7 @@ try {
+   const newItem = { ...item, id: randomUUID(), spot: 'SZU-LH-04', category: 'LOST', photos: [] }
+   await request('posts', 'POST', newItem)
+   await request('posts/' + newItem.id + '/state', 'PUT', { state: 'CLOSED', revision: 1 })
+-  log('V3 0001..0003 data intact, inbox and LIHU closure OK')
++  log('V3 0001..0005 data intact, inbox and LIHU closure OK')
+   await mf.setOptions(options(previous))
+   await check()
+   await request(path, 'PUT', { ...item, title: '回退演练', revision: 1 })
+diff --git a/src/App.vue b/src/App.vue
+index 668ae06..0b00dff 100644
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -16,7 +16,7 @@ const communitySection = computed(() =>
+   ['explore', 'compose', 'post', 'edit-post', 'me', 'author'].includes(String(route.name)),
+ )
+ const section = computed(() => {
+-  if (route.name === 'me') return 'me'
++  if (route.name === 'me' || route.name === 'auth') return 'me'
+   if (route.name === 'compose' || route.name === 'edit-post') return 'compose'
+   if (communitySection.value) return 'explore'
+   return ['visit', 'map', 'route'].includes(String(route.name)) ? 'map' : 'journal'
+diff --git a/src/services/community.ts b/src/services/community.ts
+index 1f0071a..c894538 100644
+--- a/src/services/community.ts
++++ b/src/services/community.ts
+@@ -44,6 +44,7 @@ export const registerAccount = (username: string, password: string) =>
+   api<AuthResult & RecoveryResult>('auth/register', 'POST', { username, password })
+ export const loginAccount = (username: string, password: string) =>
+   api<AuthResult>('auth/login', 'POST', { username, password })
++export const selectPlatform = () => api('auth/platform', 'POST', {})
+ export const logoutAccount = () => api('auth/logout', 'POST', {})
+ export const replaceRecoveryCode = (password: string) =>
+   api<RecoveryResult>('auth/recovery', 'POST', { password })
+diff --git a/src/views/AuthView.vue b/src/views/AuthView.vue
+index e76e64b..f2d6c91 100644
+--- a/src/views/AuthView.vue
++++ b/src/views/AuthView.vue
+@@ -1,9 +1,15 @@
+ <script setup lang="ts">
+-import { computed, ref, watch } from 'vue'
++import { computed, onMounted, ref, watch } from 'vue'
+ import { useRoute, useRouter } from 'vue-router'
+ import { KeyRound, LogIn, UserPlus } from 'lucide-vue-next'
+ import { useCommunity } from '../stores/community'
+-import { loginAccount, registerAccount, replaceRecoveryCode, resetPassword } from '../services/community'
++import {
++  selectPlatform,
++  loginAccount,
++  registerAccount,
++  replaceRecoveryCode,
++  resetPassword,
++} from '../services/community'
+ import { explain } from '../services/api'
+ const route = useRoute(),
+   router = useRouter(),
+@@ -31,6 +37,28 @@ const redirect = computed(() => {
+   const value = typeof route.query.redirect === 'string' ? route.query.redirect : ''
+   return /^\/(?![/\\])/.test(value) && router.resolve(value).name !== 'auth' ? value : '/me'
+ })
++const hosted =
++  location.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
++const platformUrl = computed(
++  () =>
++    '/signin-with-chatgpt?return_to=' +
++    encodeURIComponent(
++      '/#' +
++        router.resolve({ name: 'auth', query: { mode: 'platform', redirect: redirect.value } }).fullPath,
++    ),
++)
++onMounted(async () => {
++  if (!hosted || route.query.mode !== 'platform') return
++  busy.value = true
++  try {
++    await selectPlatform()
++    await finish()
++  } catch (e) {
++    error.value = explain(e)
++  } finally {
++    busy.value = false
++  }
++})
+ function switchMode(next: Mode) {
+   mode.value = next
+   error.value = ''
+@@ -43,7 +71,8 @@ function switchMode(next: Mode) {
+   router.replace({ query: { ...route.query, mode: next } })
+ }
+ async function finish() {
+-  await feed.identify()
++  const viewer = await feed.identify()
++  if (!viewer.signedIn) throw new Error('登录状态未保存，请允许本站使用 Cookie 后再试。')
+   feed.invalidate()
+   await router.replace(redirect.value)
+ }
+@@ -143,6 +172,7 @@ async function proceed() {
+   busy.value = true
+   error.value = ''
+   try {
++    notice.value = ''
+     await finish()
+   } catch (e) {
+     error.value = explain(e)
+@@ -150,12 +180,29 @@ async function proceed() {
+     busy.value = false
+   }
+ }
++function downloadCode() {
++  const span = document.createElement('a')
++  const payload = new Blob(
++    ['拾光漫游 · 账号恢复码\n' + recoveryCode.value + '\n请单独保管，不要发送给他人。'],
++    { type: 'text/plain;charset=utf-8' },
++  )
++  span.href = URL.createObjectURL(payload)
++  span.download = '拾光漫游-恢复码.txt'
++  span.click()
++  setTimeout(() => URL.revokeObjectURL(span.href), 1000)
++}
+ </script>
+ 
+ <template>
+   <section class="community auth-page">
+     <header class="community-head">
+-      <h1 class="brush">账号<span class="ink-seal">登录</span></h1>
++      <h1 class="brush">
++        账号<span class="ink-seal">{{
++          recoveryCode
++            ? '保存'
++            : { login: '登录', register: '注册', forgot: '找回', recovery: '更新' }[mode]
++        }}</span>
++      </h1>
+       <RouterLink class="link" to="/explore">先逛逛校园墙</RouterLink>
+     </header>
+     <div class="paper auth-card">
+@@ -170,6 +217,7 @@ async function proceed() {
+         /></label>
+         <p v-if="error" class="error" role="alert">{{ error }}</p>
+         <div class="auth-links">
++          <button class="link" @click="downloadCode">下载恢复码</button>
+           <button class="secondary" @click="copyCode">{{ copied ? '已复制' : '复制恢复码' }}</button>
+           <button class="primary" :disabled="busy" @click="proceed">
+             {{ mode === 'forgot' ? '已保存，去登录' : '已保存，继续' }}
+@@ -177,8 +225,8 @@ async function proceed() {
+         </div>
+       </div>
+       <form v-else-if="mode === 'login'" @submit.prevent="login">
+-        <h2>用账号密码登录</h2>
+-        <p class="muted">登录后可发布、评论、收藏和接收提醒。</p>
++        <h2>用拾光账号登录</h2>
++        <p class="muted">第一次来？点「注册」创建账号，无需 ChatGPT 账号。</p>
+         <label
+           >用户名<input
+             v-model="username"
+@@ -205,13 +253,14 @@ async function proceed() {
+             <KeyRound />忘记密码
+           </button>
+         </div>
++        <a v-if="hosted && !busy" :href="platformUrl" class="legacy link" target="_top"
++          >用 ChatGPT 登录，查看原账号的帖子</a
++        >
+       </form>
+ 
+       <form v-else-if="mode === 'register'" @submit.prevent="register">
+         <h2>注册新账号</h2>
+-        <p class="muted">
+-          用户名 3–20 位，可用字母、数字、下划线和中文。密码 8–64 位，需同时包含字母和数字。
+-        </p>
++        <p class="muted">用户名 3–20 位，支持中英文、数字或下划线。密码 8–64 位，需含字母和数字。</p>
+         <label
+           >用户名<input
+             v-model="username"
+@@ -236,7 +285,10 @@ async function proceed() {
+             placeholder="再输入一次密码"
+         /></label>
+         <p v-if="error" class="error" role="alert">{{ error }}</p>
+-        <button class="primary" type="submit" :disabled="busy"><UserPlus />注册</button>
++        <p class="muted account-tip">请用独立密码。本站用 Cookie 保持登录，请妥善保存恢复码。</p>
++        <button class="primary" type="submit" :disabled="busy">
++          <UserPlus />{{ busy ? '注册中…' : '注册' }}
++        </button>
+         <button type="button" class="link" :disabled="busy" @click="switchMode('login')">
+           返回登录
+         </button>
+@@ -292,6 +344,37 @@ async function proceed() {
+ </template>
+ 
+ <style scoped>
++.legacy {
++  justify-self: center;
++  font-size: 0.9rem;
++}
++.account-tip {
++  font-size: 0.9rem;
++  line-height: 1.6;
++}
++.auth-card {
++  min-width: 0;
++}
++.auth-card form,
++.auth-card label,
++.auth-recovery,
++.auth-card input {
++  min-width: 0;
++}
++.auth-card .auth-links {
++  justify-content: space-between;
++}
++@media (max-width: 520px) {
++  .auth-page .community-head {
++    align-items: center;
++    gap: 12px;
++    flex-wrap: wrap;
++  }
++  .auth-card .auth-links {
++    gap: 10px;
++  }
++}
++
+ .auth-page {
+   max-width: 720px;
+   margin: 0 auto;
+diff --git a/src/views/MyView.vue b/src/views/MyView.vue
+index 822cade..a96fba3 100644
+--- a/src/views/MyView.vue
++++ b/src/views/MyView.vue
+@@ -60,7 +60,12 @@ async function signOut() {
+   if (signingOut.value) return
+   signingOut.value = true
+   try {
++    const platform = feed.viewer.signedIn && !feed.viewer.username
+     await logoutAccount()
++    if (platform) {
++      window.location.assign('/signout-with-chatgpt?return_to=' + encodeURIComponent('/#/me'))
++      return
++    }
+     await feed.identify()
+     feed.invalidate()
+     store.notice('已退出登录')
+@@ -109,7 +114,7 @@ init()
+               v-model="name"
+               aria-label="公开昵称"
+               maxlength="16"
+-              placeholder="公开昵称，最多 16 字"
++              placeholder="先设置公开昵称，最多 16 字"
+             /><button class="small-btn" :disabled="busy">保存昵称</button>
+           </form>
+           <div v-else>
+@@ -127,7 +132,10 @@ init()
+           ><LogIn />登录 / 注册</RouterLink
+         >
+         <div v-else class="account-actions">
+-          <RouterLink class="link" :to="{ name: 'auth', query: { mode: 'recovery' } }"
++          <RouterLink
++            v-if="feed.viewer.username"
++            class="link"
++            :to="{ name: 'auth', query: { mode: 'recovery' } }"
+             >更新恢复码</RouterLink
+           >
+           <button class="link" :disabled="signingOut" @click="signOut">退出登录</button>
+diff --git a/tests/e2e/wall-helpers.ts b/tests/e2e/wall-helpers.ts
+index 2358d29..534e654 100644
+--- a/tests/e2e/wall-helpers.ts
++++ b/tests/e2e/wall-helpers.ts
+@@ -6,11 +6,11 @@ export async function register(
+   page: Page,
+   username = 'walk_' + randomUUID().slice(0, 12).replace('-', ''),
+ ) {
+-  await hit(page, '注册')
++  await page.getByRole('button', { name: '注册', exact: true }).click()
+   await label(page, '用户名').fill(username)
+   await label(page, '密码').fill('DemoPass2026!')
+   await label(page, '确认密码').fill('DemoPass2026!')
+-  await hit(page, '注册')
++  await page.getByRole('button', { name: '注册', exact: true }).click()
+   await expect(page.getByRole('heading', { name: '保存恢复码' })).toBeVisible()
+   const recoveryCode = await label(page, '恢复码').inputValue()
+   await hit(page, '已保存，继续')
+diff --git a/tests/unit/identity.spec.ts b/tests/unit/identity.spec.ts
+new file mode 100644
+index 0000000..03b4e41
+--- /dev/null
++++ b/tests/unit/identity.spec.ts
+@@ -0,0 +1,63 @@
++import { afterAll, beforeAll, expect, it } from 'vitest'
++import { createLocal } from '../../scripts/local'
++
++let mf: Awaited<ReturnType<typeof createLocal>>
++beforeAll(async () => {
++  mf = await createLocal()
++}, 25000)
++afterAll(async () => {
++  await mf?.dispose()
++})
++async function request(path: string, cookie = '', platform = '', body?: Record<string, string>) {
++  return mf.dispatchFetch('https://campus.example/api/community/' + path, {
++    method: body ? 'POST' : 'GET',
++    headers: {
++      cookie,
++      'oai-authenticated-user-id': platform,
++      'x-campus-action': 'community',
++      'content-type': 'application/json',
++    },
++    body: body ? JSON.stringify(body) : undefined,
++  })
++}
++const data = { username: '湖边同学', password: 'LocalOnly123' }
++const token = (response: Awaited<ReturnType<typeof request>>) =>
++  response.headers.get('set-cookie')?.split(';')[0] || ''
++
++it('公开入口支持独立注册和重登，重名与错误密码有反馈', async () => {
++  const res = await request('auth/register', '', '', data)
++  expect(res.status).toBe(200)
++  expect(res.headers.get('set-cookie')).toMatch(/HttpOnly; SameSite=Lax; Path=\/; Max-Age=\d+; Secure/)
++  const session = token(res)
++  expect(await (await request('me', session)).json()).toMatchObject({
++    signedIn: true,
++    username: data.username,
++  })
++  expect((await request('auth/register', '', '', data)).status).toBe(409)
++  expect((await request('auth/logout', session, '', {})).status).toBe(200)
++  expect(await (await request('me', session, 'other')).json()).toMatchObject({ signedIn: false })
++  expect((await request('auth/login', '', '', { ...data, password: 'OtherPassword2' })).status).toBe(401)
++  const login = await request('auth/login', '', '', data)
++  expect(login.status).toBe(200)
++  expect(token(login)).not.toBe(session)
++})
++it('平台登录需要明确选择及平台身份，站内账号退出后保持游客身份', async () => {
++  const platform = 'hosted-person'
++  expect(await (await request('me', '', platform)).json()).toMatchObject({ signedIn: false })
++  expect((await request('auth/platform', '', '', {})).status).toBe(401)
++  const choice = await request('auth/platform', '', platform, {})
++  expect(choice.status).toBe(200)
++  const old = token(choice)
++  expect(await (await request('me', old, '')).json()).toMatchObject({ signedIn: false })
++  const original = (await (await request('me', old, platform)).json()) as { profile: string }
++  expect(original).toMatchObject({ signedIn: true, username: '' })
++  const account = await request('auth/register', old, platform, { ...data, username: '独立校友' })
++  const session = token(account)
++  const current = (await (await request('me', session, platform)).json()) as { profile: string }
++  expect(current).toMatchObject({ signedIn: true, username: '独立校友' })
++  expect(current.profile).not.toBe(original.profile)
++  expect((await request('auth/platform', session, platform, {})).status).toBe(409)
++  await request('auth/logout', session, platform, {})
++  for (const key of ['', session])
++    expect(await (await request('me', key, platform)).json()).toMatchObject({ signedIn: false })
++})
+diff --git a/tests/unit/migration.spec.ts b/tests/unit/migration.spec.ts
+index a173ef6..cf1592c 100644
+--- a/tests/unit/migration.spec.ts
++++ b/tests/unit/migration.spec.ts
+@@ -6,7 +6,7 @@ import { migrate } from '../../scripts/migrations.mjs'
+ import { old, seed } from '../fixtures/v2/community'
+ import { getDraft, listDrafts, saveDraft } from '../../src/storage/drafts'
+ import { emptyDraft, type Post } from '../../src/domain/community'
+-it('0000 升级至 0003，旧查询兼容，原行、媒体顺序、版本和互动不变', async () => {
++it('0000 升级至 0005，旧查询兼容，原行、媒体顺序、版本和互动不变', async () => {
+   const mf = await createLocal(false, 1)
+   try {
+     const db = await mf.getD1Database('DB')
+@@ -42,6 +42,15 @@ it('0000 升级至 0003，旧查询兼容，原行、媒体顺序、版本和互
+       revision: 7,
+     })
+     expect((await page(''))[1]).toMatchObject({ id: old.plain, campus: '', location: '旧食堂' })
++    const previous = await mf.dispatchFetch(
++      'https://campus.example/api/community/posts?tab=saved&campus=YUEHAI',
++      {
++        headers: { 'oai-authenticated-user-id': 'b', cookie: 'sg_session=platform' },
++      },
++    )
++    expect(await previous.json()).toMatchObject({
++      items: [{ id: old.id, liked: true, saved: true, mine: false }],
++    })
+     expect(await page('?campus=LIHU')).toEqual([])
+     expect((await get('/' + old.hidden)).status).toBe(404)
+     // Rehearse reverting app reads and writes without a destructive schema downgrade.
+diff --git a/worker/auth.ts b/worker/auth.ts
+index e3c8ebf..bb2f210 100644
+--- a/worker/auth.ts
++++ b/worker/auth.ts
+@@ -108,8 +108,16 @@ function newRecoveryCode() {
+   return hex(crypto.getRandomValues(new Uint8Array(24)))
+ }
+ 
++// Sites verifies the platform identity. A provider choice alone grants no access.
++// Never fall through to another user after logout, expiry, or a password reset.
++function hostedUser(request: Request) {
++  const id = request.headers.get('oai-authenticated-user-id') || ''
++  return id.startsWith('acct:') || id.startsWith('sample:') ? '' : id
++}
++
+ export async function ownerOf(request: Request, env: Env) {
+   const token = readCookie(request, COOKIE)
++  if (token === 'platform') return hostedUser(request)
+   if (!/^[a-f0-9]{64}$/.test(token)) return ''
+   const row = await env.DB.prepare('SELECT owner,expires FROM sessions WHERE token_hash=?')
+     .bind(await digest(token))
+@@ -147,6 +155,12 @@ export async function authRoute(request: Request, env: Env, path: string, method
+   const username = text(input.username)
+   const key = username.toLowerCase()
+ 
++  if (path === 'auth/platform') {
++    check(hostedUser(request), '未完成 ChatGPT 登录，请重新选择登录方式。', 401)
++    check(!(await ownerOf(request, env)).startsWith('acct:'), '请先退出当前站内账号。', 409)
++    return withCookie(result({ ok: true }), cookieHeader(url, 'platform', SESSION_DAYS * 86400))
++  }
++
+   if (path === 'auth/register') {
+     await budget(env, 'auth:register:source:' + source, 40)
+     check(USERNAME.test(username), '用户名需为 3–20 位字母、数字、下划线或中文。')

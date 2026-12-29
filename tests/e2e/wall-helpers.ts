@@ -6,11 +6,11 @@ export async function register(
   page: Page,
   username = 'walk_' + randomUUID().slice(0, 12).replace('-', ''),
 ) {
-  await hit(page, '注册')
+  await page.getByRole('button', { name: '注册', exact: true }).click()
   await label(page, '用户名').fill(username)
   await label(page, '密码').fill('DemoPass2026!')
   await label(page, '确认密码').fill('DemoPass2026!')
-  await hit(page, '注册')
+  await page.getByRole('button', { name: '注册', exact: true }).click()
   await expect(page.getByRole('heading', { name: '保存恢复码' })).toBeVisible()
   const recoveryCode = await label(page, '恢复码').inputValue()
   await hit(page, '已保存，继续')

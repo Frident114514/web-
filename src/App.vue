@@ -16,7 +16,7 @@ const communitySection = computed(() =>
   ['explore', 'compose', 'post', 'edit-post', 'me', 'author'].includes(String(route.name)),
 )
 const section = computed(() => {
-  if (route.name === 'me') return 'me'
+  if (route.name === 'me' || route.name === 'auth') return 'me'
   if (route.name === 'compose' || route.name === 'edit-post') return 'compose'
   if (communitySection.value) return 'explore'
   return ['visit', 'map', 'route'].includes(String(route.name)) ? 'map' : 'journal'

@@ -1,8 +1,12 @@
-# 拾光漫游 V3.1 · 深大校园生活社区
+# 拾光漫游 V3.2 · 深大校园生活社区
 
-**先读 [异常反馈与恢复](docs/review-v3.1.md) 与 [验收记录](docs/quality.md)**：版本异常、测试口径与演示步骤都在 `docs/` 中；团队文档与个人报告见 [`docs/deliverables/`](docs/deliverables/)。
+[注册拾光账号](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/auth?mode=register) · [账号登录](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/auth) · [答辩演示](docs/demo.md) · [账号与部署](docs/accounts-deploy.md)
 
-[打开校园墙](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/) · [丽湖地图](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/map?campus=LIHU) · [演示流程](docs/demo.md) · [验收记录](docs/quality.md) · [截图与变更](docs/evidence.md) · [项目文档](docs/deliverables/项目文档_拾光漫游.docx) · [素材与参考](docs/assets.md)
+访问者可以直接用用户名和密码注册。注册后下载或复制恢复码，继续进入「我的」设置公开昵称。以前用 ChatGPT 发布过内容的同学，请在登录页面使用原账号入口。
+
+V3.1 的[异常反馈与恢复](docs/review-v3.1.md)和[验收记录](docs/quality.md)保留历史版本证据。团队文档与个人报告见 [GitHub 交付目录](https://github.com/Frident114514/web-/tree/main/docs/deliverables)。
+
+[打开校园墙](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/) · [丽湖地图](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/map?campus=LIHU) · [演示流程](docs/demo.md) · [本次验收](docs/review-v3.2.md) · [历史截图与变更](docs/evidence.md) · [项目文档](https://github.com/Frident114514/web-/blob/main/docs/deliverables/项目文档_拾光漫游.docx) · [素材与参考](docs/assets.md)
 
 同学丢了水杯，可以在校园墙发布一条丽湖寻物帖，收到留言后标记为已找回。喜欢拍照的同学也可以从照片上的地点打开地图，在两个校区的 20 处地点中挑选想去的地方。每趟路线只走一个校区。
 
@@ -63,4 +67,4 @@ npm run preview
 
 - 团队仓库：<https://github.com/Frident114514/web->（`main` 分支，V3.1 基线含两人共 20 次代码提交、134 个文件，团队文档另以文档提交归档）。成员二先提交工程配置、入口与路由、设计系统、双校区地点目录与地图几何、手账存储 / 服务 / 状态、地图与手账页面及其测试（11 次提交，`e8a191d` → `66ce588`）；成员一随后提交社区数据模型、Worker 接口、drizzle 迁移、校园墙 / 发布 / 我的页面、示例批次与测试（8 次提交，`8884210` → `251083e`）。
 - 克隆后执行 `npm ci && npm run verify` 可复现检查：ESLint、Prettier、Vue 类型检查、22 条 Vitest、生产构建、发布检查（82 个静态资源与 24 条示例）和 35 条 Playwright。
-- 交付文档：[项目文档](docs/deliverables/项目文档_拾光漫游.docx)、[个人报告（成员一）](docs/deliverables/个人报告_成员一_廖子豪.docx)、[个人报告（成员二）](docs/deliverables/个人报告_成员二_锡汉唐.docx)；设计与检查记录见 `docs/`。
+- 交付文档：[项目文档](https://github.com/Frident114514/web-/blob/main/docs/deliverables/项目文档_拾光漫游.docx)、[个人报告（成员一）](docs/deliverables/个人报告_成员一_廖子豪.docx)、[个人报告（成员二）](docs/deliverables/个人报告_成员二_锡汉唐.docx)；设计与检查记录见 `docs/`。
