@@ -12,6 +12,7 @@ import { check, result, bodyOf, Problem, type Env } from './types'
 import { campusOf, isCampus, directory } from '../src/domain/campuses'
 import { inbox } from './inbox'
 import { cleanup, picture } from './media'
+import { authRoute, ownerOf, profileDigest } from './auth'
 const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 type RecordRow = Omit<Post, 'topics' | 'photos' | 'liked' | 'saved' | 'mine' | 'spot'> & {
   topics: string
@@ -227,8 +228,9 @@ async function handle(request: Request, env: Env) {
   const url = new URL(request.url),
     method = request.method
   const path = url.pathname.slice('/api/community/'.length)
-  const owner = request.headers.get('oai-authenticated-user-id') || ''
   const db = env.DB
+  if (path.startsWith('auth/')) return authRoute(request, env, path, method)
+  const owner = await ownerOf(request, env)
   if (method !== 'GET') {
     check(request.headers.get('x-campus-action') === 'community', '此请求无法提交。', 403)
     const origin = request.headers.get('origin')
@@ -250,24 +252,26 @@ async function handle(request: Request, env: Env) {
     return result({ ok: true })
   }
   if (path === 'me') {
-    if (!owner) return result({ signedIn: false, nickname: '', profile: '' })
+    if (!owner) return result({ signedIn: false, nickname: '', profile: '', username: '' })
     const row = await db
       .prepare('SELECT profile,nickname,public_id publicId FROM community_profile WHERE owner=?')
       .bind(owner)
       .first<{ profile: string; nickname: string; publicId: string | null }>()
+    const account = owner.startsWith('acct:')
+      ? await db
+          .prepare('SELECT username FROM accounts WHERE id=?')
+          .bind(owner.slice(5))
+          .first<{ username: string }>()
+      : null
     // Partition local drafts even before a visitor chooses a public nickname.
-    const digest = await crypto.subtle.digest(
-      'SHA-256',
-      new TextEncoder().encode('wander-drafts/' + owner),
-    )
-    const profile =
-      row?.profile || Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+    const profile = row?.profile || (await profileDigest(owner))
     if (method === 'GET')
       return result({
         signedIn: true,
         nickname: row?.nickname || '',
         publicId: row?.publicId || null,
         profile,
+        username: account?.username || '',
       })
     check(method === 'PUT', '请求方式不正确。', 405)
     const nickname = text((await bodyOf(request)).nickname)
@@ -278,7 +282,13 @@ async function handle(request: Request, env: Env) {
       )
       .bind(owner, profile, nickname)
       .run()
-    return result({ signedIn: true, nickname, profile, publicId: row?.publicId || null })
+    return result({
+      signedIn: true,
+      nickname,
+      profile,
+      publicId: row?.publicId || null,
+      username: account?.username || '',
+    })
   }
   const [resource, id = '', action = '', child = ''] = path.split('/')
   if (resource === 'authors' && validKey(id) && method === 'GET') {

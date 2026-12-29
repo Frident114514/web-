@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   ArrowLeft,
@@ -28,7 +28,7 @@ import { boards, isBoard } from '../domain/community'
 import { explain, readMedia, getSnapshot } from '../services/api'
 import { findVisit } from '../storage/visits'
 import { preparePhoto } from '../services/images'
-import { api, field, signIn, postDetail } from '../services/community'
+import { api, field, postDetail } from '../services/community'
 import { useCommunity } from '../stores/community'
 import { useWander } from '../stores/wander'
 import { getDraft, saveDraft, removeDraft } from '../storage/drafts'
@@ -89,7 +89,6 @@ function pickSpot(event: Event) {
   draft.value.spot = code
   if (code) draft.value.campus = campusOf(code)
 }
-const loginLink = ref<HTMLAnchorElement>()
 const snapshot = computed(() =>
   JSON.stringify([
     draft.value.category,
@@ -217,8 +216,10 @@ async function save(login = false) {
     store.notice('草稿已保存到本机')
     if (login) {
       busy.value = false
-      await nextTick()
-      loginLink.value?.click()
+      await router.push({
+        name: 'auth',
+        query: { mode: 'login', redirect: '/post/new?draft=' + draft.value.id },
+      })
     }
   } catch (e) {
     warning.value = explain(e)
@@ -455,7 +456,7 @@ start()
               maxlength="16"
           /></label>
           <p v-else-if="!feed.viewer.signedIn" class="login-note">
-            用 ChatGPT 登录后发布。登录前会先保存本机草稿。
+            登录后发布。登录前会先保存本机草稿。
           </p>
           <p class="error" role="alert" v-if="warning">{{ warning }}</p>
           <button v-if="!preview" class="primary" :disabled="busy" @click="togglePreview">
@@ -477,9 +478,6 @@ start()
               登录后发布
             </button>
           </template>
-          <a ref="loginLink" hidden :href="signIn('/post/new?draft=' + draft.id)" target="_top"
-            >登录并找回草稿</a
-          >
         </aside>
       </div></template
     >

@@ -24,13 +24,10 @@ it('0000 升级至 0003，旧查询兼容，原行、媒体顺序、版本和互
     const snapshot = await legacy()
     await migrate(db, 1)
     expect(await legacy()).toEqual(snapshot)
-    const get = async (path: string) =>
-      mf.dispatchFetch('http://localhost/api/community/posts' + path, {
-        headers: { 'oai-authenticated-user-id': 'b' },
-      })
+    const get = async (path: string) => mf.dispatchFetch('http://localhost/api/community/posts' + path)
     const page = async (query: string) => ((await (await get(query)).json()) as { items: Post[] }).items
     expect(await page('')).toHaveLength(2)
-    expect((await page('?tab=saved&campus=YUEHAI'))[0]).toMatchObject({
+    expect((await page('?campus=YUEHAI'))[0]).toMatchObject({
       id: old.id,
       photos: old.photos,
       category: 'DAILY',
@@ -39,8 +36,9 @@ it('0000 升级至 0003，旧查询兼容，原行、媒体顺序、版本和互
       publicId: null,
       campus: 'YUEHAI',
       comments: 1,
-      saved: true,
-      liked: true,
+      saved: false,
+      liked: false,
+      mine: false,
       revision: 7,
     })
     expect((await page(''))[1]).toMatchObject({ id: old.plain, campus: '', location: '旧食堂' })

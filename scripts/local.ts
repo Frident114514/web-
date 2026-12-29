@@ -25,9 +25,10 @@ export async function createLocal(compiled = false, migrations?: number, preview
     compatibilityDate: '2025-12-01',
     d1Databases: ['DB'],
     r2Buckets: ['BUCKET'],
+    ...(!compiled && preview ? { d1Persist: '.work/local-d1', r2Persist: '.work/local-r2' } : {}),
   })
   const db = await mf.getD1Database('DB')
-  await migrate(db, 0, migrations)
+  await migrate(db, 0, migrations, !compiled && preview)
   return mf
 }
 export function localCommunity(server: ViteDevServer | PreviewServer) {
@@ -37,21 +38,9 @@ export function localCommunity(server: ViteDevServer | PreviewServer) {
   })
   server.middlewares.use(async (req, res, next) => {
     const url = new URL(req.url || '/', 'http://' + req.headers.host)
-    if (!url.pathname.startsWith('/api/community/') && !url.pathname.endsWith('with-chatgpt'))
-      return next()
+    if (!url.pathname.startsWith('/api/community/')) return next()
     if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
       res.writeHead(403).end()
-      return
-    }
-    if (['/signin-with-chatgpt', '/signout-with-chatgpt'].includes(url.pathname)) {
-      const target = url.searchParams.get('return_to') || '/'
-      res.setHeader(
-        'Set-Cookie',
-        'wander_demo=' +
-          (url.pathname.startsWith('/signin') ? crypto.randomUUID() : '') +
-          '; HttpOnly; SameSite=Lax; Path=/',
-      )
-      res.writeHead(302, { Location: target.startsWith('/#/') ? target : '/' }).end()
       return
     }
     try {
@@ -61,10 +50,8 @@ export function localCommunity(server: ViteDevServer | PreviewServer) {
         true,
       ))
       const headers: Record<string, string> = {}
-      for (const key of ['origin', 'content-type', 'x-campus-action'])
+      for (const key of ['origin', 'content-type', 'x-campus-action', 'cookie'])
         if (typeof req.headers[key] === 'string') headers[key] = req.headers[key]
-      const account = req.headers.cookie?.match(/(?:^|; *)wander_demo=([a-f0-9-]+)/)?.[1]
-      if (account) headers['oai-authenticated-user-id'] = 'local-' + account
       const data: Buffer[] = []
       for await (const chunk of req) data.push(chunk)
       const response = await mf.dispatchFetch(url.href, {

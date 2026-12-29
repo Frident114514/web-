@@ -8,16 +8,34 @@ beforeAll(async () => {
 afterAll(async () => {
   await mf?.dispose()
 })
-const request = (owner: string, path: string, method = 'GET', body?: unknown) =>
-  mf.dispatchFetch('http://localhost/api/community/' + path, {
+const cookies = new Map<string, string>()
+async function authCookie(owner: string) {
+  if (!owner) return ''
+  const cached = cookies.get(owner)
+  if (cached) return cached
+  const username = 'u_' + owner.replace(/[^A-Za-z0-9_]/g, '').slice(0, 16)
+  const res = await mf.dispatchFetch('http://localhost/api/community/auth/register', {
+    method: 'POST',
+    headers: { 'x-campus-action': 'community', 'content-type': 'application/json' },
+    body: JSON.stringify({ username, password: 'Passw0rd!' }),
+  })
+  expect(res.status, 'register ' + owner).toBe(200)
+  const cookie = (res.headers.get('set-cookie') || '').split(';')[0]
+  cookies.set(owner, cookie)
+  return cookie
+}
+const request = async (owner: string, path: string, method = 'GET', body?: unknown) => {
+  const cookie = await authCookie(owner)
+  return mf.dispatchFetch('http://localhost/api/community/' + path, {
     method,
     headers: {
-      'oai-authenticated-user-id': owner,
+      ...(cookie ? { cookie } : {}),
       'x-campus-action': 'community',
       'content-type': body instanceof Uint8Array ? 'image/jpeg' : 'application/json',
     },
     body: body instanceof Uint8Array ? body : body === undefined ? undefined : JSON.stringify(body),
   })
+}
 it('自由发帖允许无地点、无标题和纯图片，不能全空或十图', () => {
   const post = emptyDraft()
   expect(validatePost(post)).toBeTruthy()
@@ -186,13 +204,17 @@ it('隐藏的父评论不再可回、提醒不引用隐藏目标，旧提醒可�
   const id = crypto.randomUUID()
   await request(visitor, url + '/comments', 'POST', { id, content: '早上九点' })
   const db = await mf.getD1Database('DB')
+  const account = await db
+    .prepare("SELECT 'acct:'||id owner FROM accounts WHERE username_key=?")
+    .bind('u_firstreader')
+    .first<{ owner: string }>()
   await db
     .prepare(
       `WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<101)
  INSERT INTO comments (id,post,owner,content,created)
  SELECT 'local-'||i,?1,?2,'更多留言',?3+i FROM n`,
     )
-    .bind(p.id, writer, Date.now())
+    .bind(p.id, account!.owner, Date.now())
     .run()
   const latest = await (await request('', url)).text()
   expect(latest).not.toContain(id)

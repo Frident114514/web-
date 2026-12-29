@@ -2,7 +2,7 @@
 
 [校园墙](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/) · [丽湖地图](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/map?campus=LIHU) · [项目文档](deliverables/项目文档_拾光漫游.docx) · [验收记录](quality.md)
 
-建议用两个独立的浏览器资料打开同一个本机预览地址。按 [README](../README.md) 启动服务，两边在「我的」登录并分别设昵称。这里使用隔离身份，关闭服务后模拟社区会清空。演示材料选校园插画和虚构的寻物情境。公开网址和本机预览均有 24 条标注「示例」的帖子。示例的进行中状态可用来讲解筛选，现场办结和重开请另用自己的演示帖。仅需预览线上效果时可直接打开[丽湖摄影示例](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/post/c4e23cc8-be26-4579-83e1-0f2ee5a00001)。
+建议用两个独立的浏览器资料打开同一个本机预览地址。按 [README](../README.md) 启动服务，两边在「我的」分别注册或登录站内账号，再设置昵称。预览重启后社区数据会清空，开发服务器保留本机数据。演示材料选校园插画和虚构的寻物情境。公开网址和本机预览均有 24 条标注「示例」的帖子。示例的进行中状态可用来讲解筛选，现场办结和重开请另用自己的演示帖。仅需预览线上效果时可直接打开[丽湖摄影示例](https://shiguang-campus-walk.sunset-angel-3916.chatgpt.site/#/post/c4e23cc8-be26-4579-83e1-0f2ee5a00001)。
 
 ## 流程 A · 在丽湖找回水杯
 

@@ -2,14 +2,46 @@
   "version": "7",
   "dialect": "sqlite",
   "entries": [
-    { "idx": 0, "version": "6", "when": 1798089600000, "tag": "0000_community", "breakpoints": true },
-    { "idx": 1, "version": "6", "when": 1798093200000, "tag": "0001_wall", "breakpoints": true },
-    { "idx": 2, "version": "6", "when": 1798093260000, "tag": "0002_replies", "breakpoints": true },
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798089600000,
+      "tag": "0000_community",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798093200000,
+      "tag": "0001_wall",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798093260000,
+      "tag": "0002_replies",
+      "breakpoints": true
+    },
     {
       "idx": 3,
       "version": "6",
       "when": 1798093320000,
       "tag": "0003_public_authors",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798093380000,
+      "tag": "0004_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798093440000,
+      "tag": "0005_account_recovery",
       "breakpoints": true
     }
   ]

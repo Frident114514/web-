@@ -74,6 +74,7 @@ export interface Viewer {
   nickname: string
   profile: string
   publicId?: string | null
+  username?: string
 }
 export interface DraftPhoto {
   id: string

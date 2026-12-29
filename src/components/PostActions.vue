@@ -5,7 +5,7 @@ import { Heart, Bookmark, MessageCircle, PenLine, Trash2, Flag } from 'lucide-vu
 import { type Post, type Reply, textLength } from '../domain/community'
 import { useWander } from '../stores/wander'
 import { useCommunity } from '../stores/community'
-import { signIn, api, dateLabel, setPostState } from '../services/community'
+import { api, dateLabel, setPostState } from '../services/community'
 import { explain } from '../services/api'
 import { removeDraft } from '../storage/drafts'
 const props = defineProps<{ post: Post; replies: Reply[] }>()
@@ -140,7 +140,9 @@ function report(id = '') {
     <div v-else class="reactions">
       <span><Heart />{{ post.likes }}</span
       ><span><MessageCircle />{{ post.comments }}</span
-      ><a class="link" :href="signIn(route.fullPath)" target="_top">登录后点赞、收藏或评论</a>
+      ><RouterLink class="link" :to="{ name: 'auth', query: { redirect: route.fullPath } }"
+        >登录后点赞、收藏或评论</RouterLink
+      >
     </div>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <h3>评论 · {{ post.comments }}</h3>

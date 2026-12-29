@@ -60,7 +60,7 @@ function shine(e: PointerEvent) {
       <span class="location"><MapPin />深圳大学</span>
     </header>
     <main id="content" tabindex="-1">
-      <section v-if="!store.ready && !communitySection" class="empty">
+      <section v-if="!store.ready && !communitySection && route.name !== 'auth'" class="empty">
         <Stamp class="empty-icon" />
         <h2>{{ store.error || '正在铺开校园地图…' }}</h2>
         <button v-if="store.error" class="primary" :disabled="store.loading" @click="store.hydrate">
@@ -70,7 +70,11 @@ function shine(e: PointerEvent) {
       <RouterView v-else v-slot="{ Component }"
         ><component
           :is="Component"
-          :key="route.name === 'journal' || route.name === 'map' ? route.name : route.fullPath"
+          :key="
+            route.name === 'journal' || route.name === 'map' || route.name === 'auth'
+              ? route.name
+              : route.fullPath
+          "
       /></RouterView>
     </main>
     <div aria-live="polite" role="status">

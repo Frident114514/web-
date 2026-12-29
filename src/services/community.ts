@@ -30,8 +30,25 @@ export const setPostState = (p: Post) =>
     state: p.state === 'OPEN' ? 'CLOSED' : 'OPEN',
     revision: p.revision,
   })
-export const signIn = (path: string) =>
-  '/signin-with-chatgpt?return_to=' + encodeURIComponent('/#' + path)
+export interface AuthResult {
+  signedIn: boolean
+  nickname: string
+  profile: string
+  publicId?: string | null
+  username?: string
+}
+interface RecoveryResult {
+  recoveryCode: string
+}
+export const registerAccount = (username: string, password: string) =>
+  api<AuthResult & RecoveryResult>('auth/register', 'POST', { username, password })
+export const loginAccount = (username: string, password: string) =>
+  api<AuthResult>('auth/login', 'POST', { username, password })
+export const logoutAccount = () => api('auth/logout', 'POST', {})
+export const replaceRecoveryCode = (password: string) =>
+  api<RecoveryResult>('auth/recovery', 'POST', { password })
+export const resetPassword = (username: string, code: string, password: string) =>
+  api<RecoveryResult>('auth/reset', 'POST', { username, code, password })
 export const dateLabel = (time: number) =>
   new Intl.DateTimeFormat('zh-CN', {
     month: 'long',

@@ -49,6 +49,7 @@ try {
     signedIn: false,
     nickname: '',
     profile: '',
+    username: '',
   })
   const samples = JSON.parse(await readFile('worker/examples.json', 'utf8'))
   const first = () => get('/api/community/posts').then((r) => r.json())

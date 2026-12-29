@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { hit, button, noOverflow, boot, submit, counts, shot } from './helpers'
 const publicSite = !!process.env.WALK_URL
-import { label, login, writes, publish, erase } from './wall-helpers'
+import { label, login, register, writes, publish, erase } from './wall-helpers'
 test('线上游客 · 探索、预览、本机存取和删除草稿均不上传', async ({ page }) => {
   const changes = writes(page)
   const response = page.waitForResponse((r) => r.url().includes('/api/community/posts?'))
@@ -23,7 +23,6 @@ test('线上游客 · 探索、预览、本机存取和删除草稿均不上传'
   await hit(page, '预览动态')
   await expect(page.locator('.preview-body')).toContainText('#自习搭子')
   await expect(button(page, '登录后发布')).toBeVisible()
-  await expect(page.locator('a[hidden]')).toHaveAttribute('href', /^\/signin-with-chatgpt\?return_to=/)
   await hit(page, '我的')
   await hit(page, '草稿')
   page.once('dialog', (d) => d.accept())
@@ -50,7 +49,9 @@ test.describe('隔离的本机账号和数据库', () => {
       await label(page, '动态正文').fill(text)
       await hit(page, '预览动态')
       await hit(page, '登录后发布')
-      await expect(page).toHaveURL(/draft=/)
+      await expect(page).toHaveURL(/#\/auth/)
+      await register(page)
+      await expect(page).toHaveURL(/#\/post\/new\?draft=/)
       await expect(label(page, '动态正文')).toHaveValue(text)
       await label(page, '公开昵称').fill('湖畔同学')
       await hit(page, '预览动态')

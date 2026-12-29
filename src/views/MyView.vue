@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { PenLine, Trash2, LogIn, BookOpen, ArrowUpRight } from 'lucide-vue-next'
 import { useWander } from '../stores/wander'
 import { useCommunity } from '../stores/community'
-import { signIn, dateLabel } from '../services/community'
+import { logoutAccount, dateLabel } from '../services/community'
 import { explain } from '../services/api'
 import { listDrafts, removeDraft } from '../storage/drafts'
 import type { Draft } from '../domain/community'
@@ -20,7 +20,8 @@ const local = ref<Draft[]>([]),
   name = ref(''),
   ready = ref(false),
   busy = ref(false),
-  renaming = ref(false)
+  renaming = ref(false),
+  signingOut = ref(false)
 const load = (append = false) => feed.feed({ tab }, append)
 let active = true
 onUnmounted(() => {
@@ -53,6 +54,21 @@ async function erase(d: Draft) {
     local.value = local.value.filter((item) => item.id !== d.id)
   } catch (e) {
     error.value = explain(e)
+  }
+}
+async function signOut() {
+  if (signingOut.value) return
+  signingOut.value = true
+  try {
+    await logoutAccount()
+    await feed.identify()
+    feed.invalidate()
+    store.notice('已退出登录')
+    await init()
+  } catch (e) {
+    store.notice(explain(e))
+  } finally {
+    signingOut.value = false
   }
 }
 async function rename() {
@@ -98,15 +114,24 @@ init()
           </form>
           <div v-else>
             <h2>{{ feed.viewer.nickname }}</h2>
+            <p v-if="feed.viewer.username" class="muted account-name">
+              账号：{{ feed.viewer.username }}
+            </p>
             <button class="link" @click="renaming = true">修改昵称</button>
           </div>
         </div>
-        <a v-if="!feed.viewer.signedIn" class="secondary" :href="signIn(route.fullPath)" target="_top"
-          ><LogIn />用 ChatGPT 登录</a
+        <RouterLink
+          v-if="!feed.viewer.signedIn"
+          class="secondary"
+          :to="{ name: 'auth', query: { redirect: route.fullPath } }"
+          ><LogIn />登录 / 注册</RouterLink
         >
-        <a v-else href="/signout-with-chatgpt?return_to=%2F%23%2Fme" target="_top" class="link"
-          >退出登录</a
-        >
+        <div v-else class="account-actions">
+          <RouterLink class="link" :to="{ name: 'auth', query: { mode: 'recovery' } }"
+            >更新恢复码</RouterLink
+          >
+          <button class="link" :disabled="signingOut" @click="signOut">退出登录</button>
+        </div>
       </div>
       <InboxPanel v-if="feed.viewer.signedIn && feed.viewer.nickname" />
       <div class="feed-bar">
@@ -160,3 +185,11 @@ init()
     <p v-else-if="!error">正在打开个人页…</p>
   </section>
 </template>
+
+<style scoped>
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+</style>
